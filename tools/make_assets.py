@@ -1,6 +1,8 @@
-# Erzeugt Standard-Audio (WAV) und Icons. Eigene Dateien mit gleichem Namen in assets/audio/ ersetzen diese einfach.
-import wave,struct,math,random,zlib,os
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
+# Erzeugt Standard-Klänge (WAV) und Icons neu. ACHTUNG: überschreibt icon-*.png und sound-*.wav (Zufallsrauschen, nicht reproduzierbar).
+# Eigene Klänge: Dateien sound-*.wav in der Repo-Wurzel ersetzen und V in service-worker.js hochzählen.
+import wave,struct,math,random,zlib,os,sys
+# Meridian: Ausgabeverzeichnis als Argument (Standard: Repo-Wurzel, ein Ordner über diesem Skript)
+os.chdir(sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 def wav(n,sr,s):
     w=wave.open('sound-%s.wav'%n,'w');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr)
     w.writeframes(b''.join(struct.pack('<h',int(max(-1,min(1,v))*30000)) for v in s));w.close()
