@@ -1,0 +1,20 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Meridian – Sprite-Galerie</title>
+<style>body{margin:0;background:#bcd09a;font:12px sans-serif;color:#222}h2{margin:6px 10px}
+.g{display:flex;flex-wrap:wrap;gap:4px;padding:6px 10px}.c{width:132px;text-align:center;background:rgba(255,255,255,.35);border-radius:6px}
+canvas{display:block;margin:0 auto}.w .c{background:rgba(120,140,150,.35)}.w{background:#cfd9d6}</style>
+<body><h2 id="t">Sprite-Galerie</h2><div id="out"></div>
+<script src="../sprites.js"></script>
+<script>
+const q=new URLSearchParams(location.search),mode=q.get('q')||'std',grp=q.get('g')||'b';
+const BLD='house burgher town tenement farm wood quarry smith bakery mill market store well tower guard fish inn hosp hall1 hall2 hall3 hall4 hall5 wall road camp mine smelter sheep weaver brewery orchard pasture school library scholar chapel bath theater cathedral univ firehouse barracks castle kontor harbor mint'.split(' ');
+const NAT='tree0s tree0 tree0a tree0w tree1s tree1 tree1a tree1w tree2s tree2 tree2a tree2w rock rockw tuft flower v0 v1 v2 v3 v4 v5 v6 v7 sheepsp cowsp hensp raider ally'.split(' ');
+buildSprites(mode);document.getElementById('t').textContent='Sprite-Galerie – Grafik: '+(mode=='hi'?'Hoch':'Standard');
+setTimeout(()=>{const out=document.getElementById('out');
+function sect(title,keys,suf,cls){const h=document.createElement('h2');h.textContent=title;out.appendChild(h);const d=document.createElement('div');d.className='g '+(cls||'');
+ for(const k of keys){const c=SPR[k+suf]||SPR[k];const w=document.createElement('div');w.className='c';if(c){const v=document.createElement('canvas');v.width=c.width;v.height=c.height;v.style.width=(c.width/(mode=='hi'?3:2)*1.4)+'px';v.style.height=(c.height/(mode=='hi'?3:2)*1.4)+'px';v.getContext('2d').drawImage(c,0,0);w.appendChild(v)}else w.appendChild(Object.assign(document.createElement('div'),{textContent:'FEHLT'}));w.appendChild(Object.assign(document.createElement('div'),{textContent:k+suf}));d.appendChild(w)}
+ out.appendChild(d)}
+if(grp=='b'||grp=='a')sect('Gebäude – Sommer',BLD,'');
+if(grp=='w'||grp=='a')sect('Gebäude – Winter',BLD,'w','w');
+if(grp=='n'||grp=='a')sect('Natur, Menschen, Tiere',NAT,'');
+document.body.dataset.ready=1},1500);
+</script></html>
