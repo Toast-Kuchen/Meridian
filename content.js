@@ -2,7 +2,7 @@
 // MERIDIAN 2.0 – Spielinhalte (Daten): Rohstoffe, Gebäude, Technologien, Jahreszeiten, Ziele, Meilensteine, Szenarien.
 // Wird vor game.js geladen und enthält keine Spiellogik.
 
-const VERSION = '2.0.0';
+const VERSION = '2.0.1';
 const ST5 = ['', 'Siedlung', 'Dorf', 'Stadt', 'Residenzstadt', 'Metropole'];
 const POPST = [0, 0, 25, 60, 150, 250];           // Einwohner, ab denen die Stufe beginnt
 const HALLCAP = [0, 100, 200, 400, 650, 900];     // Lagerplatz des Gemeindehauses je Stufe
