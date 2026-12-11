@@ -15,6 +15,11 @@ Spiellogik und Web-Dateien bleiben unverändert.
 - `make_assets.py` liegt jetzt in `tools/` und schreibt standardmäßig in die Wurzel; veralteter Kommentar zu `assets/audio/` entfernt.
 - Nicht im Repository: PDF-Dokumente und ZIP des früheren Pakets, Screenshots und Ergebnisdateien der Testläufe.
 
+### Dokumentation als Markdown (11.12.2026)
+
+- Die 13 PDF-Dokumente des Pakets (Neu in Version 2.0, Spielmechanik, Diplomatie und Nachbarn, Architektur, Datenmodell, Offline und Updates, Sicherheitskonzept, Projektstruktur, Anleitung, Testplan, Testergebnisse, Testbot und Balance, Bekannte Einschränkungen) liegen jetzt als Markdown in `docs/`, mit Index in `docs/README.md`.
+- Der Text wurde maschinell aus den PDFs umgewandelt und gegen den PDF-Text geprüft (Zeichenbilanz je Dokument). Inhaltlich unverändert; Abbildungen entfallen, nur ihre Unterschriften bleiben. Verweise auf das frühere Paket (`site/`, ZIP, Docker) sind unverändert übernommen und in `docs/README.md` erklärt.
+
 ## 2.0.1 – 25.11.2026 – Web-Fassung ohne Docker
 
 Auf Wunsch des Besitzers („Keine Docker-Variante, sondern komplett web-based"): ein einziges Paket mit der Website, ohne Heimserver. **Die Spiellogik ist unverändert.**
