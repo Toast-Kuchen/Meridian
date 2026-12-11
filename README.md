@@ -12,7 +12,8 @@ Isometrisches Aufbauspiel als Progressive Web App (PWA): reines HTML und JavaScr
 | Wurzel | die 17 Web-Dateien: `index.html`, `style.css`, `sprites.js`, `content.js`, `systems.js`, `diplo.js`, `game.js`, `manifest.json`, `service-worker.js`, 3 Icons, 5 Klangdateien |
 | `tests/` | `run-tests.mjs` (46 Tests: 7 statische, 39 im echten Chrome), `fixtures/stadt-p100.json` (feste Teststadt) |
 | `tools/` | `bot.js` und `run-bot.mjs` (Test-Bot), `gallery.html` (Sprite-Galerie), `make_assets.py` (erzeugt Icons und Klänge neu) |
-| `README.md`, `CHANGELOG.md`, `CLAUDE.md` | Dokumentation und Arbeitsregeln für Claude Code |
+| `docs/` | Spielregeln, Architektur, Datenmodell, Sicherheit, Testberichte als Markdown (Index: [docs/README.md](docs/README.md)) |
+| `README.md`, `CHANGELOG.md`, `CLAUDE.md` | Überblick, Änderungsgeschichte und Arbeitsregeln für Claude Code |
 
 Pages kann nur die Wurzel oder `/docs` ausliefern, deshalb bleibt das Layout flach.
 

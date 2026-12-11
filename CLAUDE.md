@@ -8,7 +8,7 @@ Version 2.0.1 (`VERSION` in `content.js`), Cache `meridian-v23`, Spielstandforma
 
 - `main` ist der Standard-Branch und der aktuelle Stand. GitHub Pages veröffentlicht `main`, jeder Merge baut die Live-Seite neu.
 - Neue Arbeit immer auf einem eigenen Branch von `main` (z. B. `claude/<thema>`), Änderungen per Pull Request. Nie direkt auf `main` committen oder pushen.
-- Der Branch `v2` ist erledigt (in `main` aufgegangen) und kann gelöscht werden. `Way-system` ebenso.
+- Erledigte Branches nach dem Merge löschen (das macht der Nutzer auf GitHub, der Proxy der Cloud-Umgebung erlaubt kein Löschen über die API).
 
 ## Technik
 
@@ -27,7 +27,7 @@ Das Layout ist **flach** (so beschlossen, weil Pages nur Wurzel oder `/docs` aus
 - Code: `index.html`, `style.css`, `sprites.js`, `content.js`, `systems.js`, `diplo.js`, `game.js`, `manifest.json`, `service-worker.js`
 - Assets: `icon-180/192/512.png`, `sound-{wind,bird,click,build,bell}.wav`
 
-Daneben: `tests/` (`run-tests.mjs`, `fixtures/stadt-p100.json`), `tools/` (`bot.js`, `run-bot.mjs`, `gallery.html`, `make_assets.py`), `package.json`, `package-lock.json`, `README.md`, `CHANGELOG.md`, `.gitignore`, `.nojekyll`.
+Daneben: `tests/` (`run-tests.mjs`, `fixtures/stadt-p100.json`), `tools/` (`bot.js`, `run-bot.mjs`, `gallery.html`, `make_assets.py`), `docs/` (Spielregeln, Architektur, Datenmodell, Sicherheit, Testberichte als Markdown, Index in `docs/README.md`), `package.json`, `package-lock.json`, `README.md`, `CHANGELOG.md`, `.gitignore`, `.nojekyll`.
 
 `tools/make_assets.py` erzeugt Icons und Klänge neu (Zufallsrauschen) und überschreibt die vorhandenen Dateien. Nur ausführen, wenn Assets bewusst neu erzeugt werden sollen.
 
@@ -55,12 +55,12 @@ Daneben: `tests/` (`run-tests.mjs`, `fixtures/stadt-p100.json`), `tools/` (`bot.
 ## Arbeitsweise
 
 - Eigener Branch, kleine Commits mit kurzer deutscher Beschreibung, Änderungen per Pull Request. Der Nutzer mergt selbst.
-- Dokumentation gehört als Markdown ins Repo (README, CHANGELOG, später `docs/`), nicht als PDF oder ZIP.
+- Dokumentation gehört als Markdown ins Repo (README, CHANGELOG, `docs/`), nicht als PDF oder ZIP. Ändert sich Spielverhalten, Spielstandformat, Service Worker oder Sicherheit, das passende Dokument in `docs/` mitpflegen (Spielregeln: `docs/Spielmechanik.md`, Spielstand: `docs/Datenmodell.md`, Offline und Updates: `docs/Offline_und_Updates.md`, Sicherheit: `docs/Sicherheitskonzept.md`).
 - Ehrlich berichten, was getestet wurde und was nicht. Bisher alles nur in Chrome (headless); kein echtes iPhone, keine Safari-Prüfung (Checkliste in der README).
 - Der Nutzer schreibt knappe deutsche Anweisungen und erwartet selbständige Ausführung. Bei größeren Vorhaben erst Optionen vorschlagen und auf das Startsignal warten.
 
 ## Offen
 
-- Spielregeln, Architektur, Datenmodell, Sicherheits- und Testberichte liegen noch als PDF in der ZIP im Projektspeicher des Nutzers, nicht im Repo. Sie sollen später als Markdown nach `docs/`.
+- Die Dokumente in `docs/` sind aus den PDFs des Pakets 2.0.1 (Stand 25.11.2026) übernommen. Sie enthalten noch Verweise auf das frühere Paket (`site/`, ZIP, `LIESMICH.pdf`, Docker); die Hinweise stehen in `docs/README.md`. Bei Gelegenheit bereinigen, Abbildungen entfallen.
 - Echter Test auf iPhone/Safari fehlt.
 - Nicht benötigt (Nutzerentscheidung): Docker-Variante, Kartendrehung.
